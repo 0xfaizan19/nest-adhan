@@ -1,0 +1,30 @@
+#!/bin/bash
+# Control the Kitchen speaker (Google Nest Mini) through the local service on port 8766.
+#   speaker say "Dinner is ready"   speak text (uses the Mac's own voice; nothing leaves the house)
+#   speaker play <url>              play an audio link
+#   speaker volume 40               set volume 0-100
+#   speaker pause | resume | stop | status
+set -e
+API=http://127.0.0.1:8766
+AUDIO=/Users/Shared/kitchen-speaker
+VOICE="${SPEAKER_VOICE:-Samantha}"
+call() { curl -sS --max-time 40 "$API$1"; }
+enc() { python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"; }
+
+case "$1" in
+  say)
+    shift; text="$*"
+    [ -n "$text" ] || { echo "usage: speaker say \"text\""; exit 1; }
+    mkdir -p "$AUDIO"
+    find "$AUDIO" -name 'tts-*' -mmin +60 -delete 2>/dev/null || true
+    id="tts-$(date +%s)-$$"
+    say -v "$VOICE" -o "$AUDIO/$id.aiff" "$text"
+    afconvert -f m4af -d aac "$AUDIO/$id.aiff" "$AUDIO/$id.m4a"
+    rm -f "$AUDIO/$id.aiff"
+    chmod 644 "$AUDIO/$id.m4a"
+    call "/play_file?name=$id.m4a" ;;
+  play)   call "/play?url=$(enc "$2")&type=${3:-audio/mpeg}" ;;
+  volume) call "/volume?level=$2" ;;
+  pause|resume|stop|status) call "/$1" ;;
+  *) sed -n 2,7p "$0"; exit 1 ;;
+esac

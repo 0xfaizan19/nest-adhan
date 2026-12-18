@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adhan">
+<meta name="theme-color" content="#08131f">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23173a5e'/%3E%3Cstop offset='1' stop-color='%2308131f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Cpath d='M90 150V78c0-18 18-26 18-42 0 16 18 24 18 42v72z' fill='none' stroke='%23e7c675' stroke-width='5'/%3E%3Cpath d='M54 150V96c0-14 14-20 14-32 0 12 14 18 14 32v54z' fill='none' stroke='%23e7c675' stroke-width='5'/%3E%3Ccircle cx='118' cy='28' r='4' fill='%23e7c675'/%3E%3Cpath d='M40 150h100' stroke='%23e7c675' stroke-width='5'/%3E%3C/svg%3E">
+<title>Adhan</title>
+<style>
+  :root {
+    --bg1:#0b1d30; --bg2:#050c15; --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.09); --text:#f4efe4; --dim:rgba(244,239,228,.58); --gold:#e7c675; --gold2:#b8913f; --green:#4cc38a;
+    --sky1:#1d3557; --sky2:#0b1d30;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { background:var(--bg2); }
+  body {
+    margin:0; min-height:100vh; color:var(--text);
+    font:16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e7c675' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M36 6l8.5 21.5L66 36l-21.5 8.5L36 66l-8.5-21.5L6 36l21.5-8.5z'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(120% 60% at 50% 0%, var(--bg1), var(--bg2));
+    background-attachment:fixed;
+    padding:max(14px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width:460px; margin:0 auto; }
+  .serif { font-family:"New York", ui-serif, Georgia, "Times New Roman", serif; }
+  .ar { font-family:"Geeza Pro", "Noto Naskh Arabic", "Damascus", serif; }
+
+  /* ---------- hero arch ---------- */
+  .hero {
+    position:relative; overflow:hidden; text-align:center;
+    border-radius:220px 220px 28px 28px; padding:46px 22px 22px; margin:6px 0 16px;
+    background:linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 100%);
+    border:1px solid rgba(231,198,117,.35);
+    box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 0 0 6px rgba(255,255,255,.025);
+    transition:background .8s;
+  }
+  .hero::before { /* inner arch line */
+    content:""; position:absolute; inset:9px; border-radius:212px 212px 21px 21px;
+    border:1px solid rgba(231,198,117,.18); pointer-events:none;
+  }
+  .stars { position:absolute; inset:0; pointer-events:none; opacity:var(--stars, .8); transition:opacity .8s;
+    background-image:
+      radial-gradient(1.2px 1.2px at 18% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 84% 48%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 58%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 10% 70%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 75%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 44% 36%, #fff 50%, transparent 51%); }
+  .orb { width:54px; height:54px; margin:0 auto 6px; color:var(--gold); filter:drop-shadow(0 0 14px rgba(231,198,117,.55)); position:relative; }
+  .label { font-size:12px; letter-spacing:2.5px; text-transform:uppercase; color:var(--dim); position:relative; }
+  .nar { font-size:44px; line-height:1.15; color:var(--gold); margin-top:4px; position:relative; }
+  .nen { font-size:28px; font-weight:500; margin-top:-2px; position:relative; }
+  .ntime { color:var(--dim); font-size:15px; margin-top:2px; position:relative; }
+  .count { font-variant-numeric:tabular-nums; font-size:34px; font-weight:300; letter-spacing:1px; margin:12px 0 10px; position:relative; }
+  .count small { font-size:15px; color:var(--dim); margin:0 6px 0 2px; }
+  .bar { height:4px; border-radius:4px; background:rgba(255,255,255,.12); overflow:hidden; position:relative; margin:0 8px; }
+  .bar i { display:block; height:100%; width:0; border-radius:4px; background:linear-gradient(90deg, var(--gold2), var(--gold)); box-shadow:0 0 10px var(--gold); transition:width 1s linear; }
+  .dates { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--dim); margin-top:14px; padding:0 6px; position:relative; }
+
+  /* ---------- now playing ---------- */
+  .playing { display:none; align-items:center; gap:12px; padding:12px 14px; margin-bottom:14px; border-radius:18px;
+    background:linear-gradient(90deg, rgba(231,198,117,.18), rgba(231,198,117,.06)); border:1px solid rgba(231,198,117,.4); }
+  .playing.show { display:flex; }
+  .eq { display:flex; gap:3px; align-items:flex-end; height:20px; }
+  .eq i { width:3px; background:var(--gold); border-radius:2px; animation:eq 1s ease-in-out infinite; }
+  .eq i:nth-child(2){animation-delay:.2s} .eq i:nth-child(3){animation-delay:.4s} .eq i:nth-child(4){animation-delay:.1s}
+  @keyframes eq { 0%,100%{height:5px} 50%{height:20px} }
+  .playing .t { flex:1; font-size:15px; }
+  .btn-stop { background:#c8553d; color:#fff; font-weight:600; border-radius:12px; padding:9px 16px; }
+
+  .warn { display:flex; gap:10px; align-items:center; background:rgba(231,198,117,.09); border:1px dashed rgba(231,198,117,.45);
+    color:#f1dfae; border-radius:16px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+
+  /* ---------- prayer list ---------- */
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .p { background:var(--glass); border:1px solid var(--line); border-radius:20px; padding:12px 14px 10px;
+       backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:opacity .25s, border-color .25s, background .25s; }
+  .p.next { border-color:rgba(231,198,117,.55); background:linear-gradient(180deg, rgba(231,198,117,.10), rgba(231,198,117,.03)); }
+  .p.off { opacity:.5; }
+  .top { display:flex; align-items:center; gap:12px; }
+  .ic { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:none; color:var(--gold); background:rgba(231,198,117,.1); }
+  .ic svg { width:22px; height:22px; }
+  .nm { flex:1; min-width:0; }
+  .nm b { display:block; font-size:17px; font-weight:600; }
+  .nm span { font-size:15px; color:var(--dim); }
+  .tm { font-variant-numeric:tabular-nums; font-size:20px; font-weight:500; text-align:right; }
+  .tm small { font-size:12px; color:var(--dim); margin-left:2px; }
+  .p.next .tm, .p.next .nm b { color:var(--gold); }
+  .ctrl { display:flex; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .vol { flex:1; display:flex; align-items:center; gap:8px; color:var(--dim); }
+  .vol svg { width:16px; height:16px; flex:none; }
+  .vnum { width:26px; text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
+  input[type=range] { -webkit-appearance:none; appearance:none; flex:1; height:30px; background:transparent; margin:0; }
+  input[type=range]::-webkit-slider-runnable-track { height:4px; border-radius:4px;
+    background:linear-gradient(90deg, var(--gold) var(--pct,50%), rgba(255,255,255,.14) var(--pct,50%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; margin-top:-8px;
+    background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.5); }
+  input[type=range]::-moz-range-track { height:4px; border-radius:4px; background:rgba(255,255,255,.14); }
+  input[type=range]::-moz-range-progress { height:4px; border-radius:4px; background:var(--gold); }
+  input[type=range]::-moz-range-thumb { width:20px; height:20px; border:0; border-radius:50%; background:#fff; }
+  .sw { position:relative; width:50px; height:30px; flex:none; }
+  .sw input { opacity:0; width:0; height:0; position:absolute; }
+  .sw span { position:absolute; inset:0; background:rgba(255,255,255,.16); border-radius:30px; transition:.2s; }
+  .sw span::before { content:""; position:absolute; width:26px; height:26px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  .sw input:checked + span { background:var(--green); }
+  .sw input:checked + span::before { transform:translateX(20px); }
+  button { font:inherit; border:0; cursor:pointer; color:var(--text); }
+  button:active { transform:scale(.96); }
+  .test { display:flex; align-items:center; gap:5px; background:var(--glass2); border-radius:12px; padding:7px 12px; font-size:14px; color:var(--gold); }
+  .test svg { width:12px; height:12px; }
+  .sunrise { display:flex; align-items:center; gap:12px; padding:4px 16px; color:var(--dim); font-size:14px; }
+  .sunrise .line { flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line), transparent); }
+
+  /* ---------- sound card ---------- */
+  h2 { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; color:var(--dim); margin:24px 4px 10px; font-weight:600; }
+  h2::after { content:""; flex:1; height:1px; background:var(--line); }
+  .card { background:var(--glass); border:1px solid var(--line); border-radius:20px; padding:6px 14px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .field { padding:10px 0; border-top:1px solid var(--line); }
+  .field:first-child { border-top:0; }
+  .field label { display:block; font-size:13px; color:var(--dim); margin-bottom:6px; }
+  select { width:100%; font:inherit; font-size:16px; padding:11px 12px; border-radius:12px; color:var(--text); border:1px solid var(--line);
+    background:rgba(0,0,0,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e7c675' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;
+    -webkit-appearance:none; appearance:none; }
+  .upload { width:100%; padding:12px; border-radius:12px; background:rgba(231,198,117,.12); color:var(--gold); font-weight:600; margin:4px 0 8px; border:1px solid rgba(231,198,117,.3); }
+  .foot { text-align:center; color:var(--dim); font-size:12.5px; margin:16px 0 0; }
+  #toast { position:fixed; left:50%; bottom:max(26px, env(safe-area-inset-bottom)); transform:translate(-50%, 10px); background:rgba(20,32,46,.95);
+    border:1px solid rgba(231,198,117,.35); padding:10px 18px; border-radius:22px; font-size:14px; opacity:0; transition:.25s; pointer-events:none; white-space:nowrap; }
+  #toast.show { opacity:1; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero" id="hero">
+    <div class="stars"></div>
+    <div class="orb" id="orb"></div>
+    <div class="label">Next prayer</div>
+    <div class="nar ar" id="nar">&nbsp;</div>
+    <div class="nen serif" id="nen">…</div>
+    <div class="ntime" id="ntime">&nbsp;</div>
+    <div class="count" id="count">&nbsp;</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="dates"><span id="greg">&nbsp;</span><span id="hijri">&nbsp;</span></div>
+  </section>
+
+  <div class="playing" id="playing">
+    <div class="eq"><i></i><i></i><i></i><i></i></div>
+    <div class="t" id="playtxt">Adhan playing</div>
+    <button class="btn-stop" id="stop">Stop</button>
+  </div>
+  <div class="warn" id="noaudio" hidden>🔇 <span>No adhan recording chosen yet. Pick one under <b>Adhan sound</b> below.</span></div>
+
+  <div class="list" id="list"></div>
+
+  <h2>Adhan sound</h2>
+  <div class="card">
+    <div class="field"><label for="regular">Dhuhr · Asr · Maghrib · Isha</label><select id="regular"></select></div>
+    <div class="field"><label for="fajr">Fajr</label><select id="fajr"></select></div>
+    <div class="field"><button class="upload" id="upbtn">＋ Upload a recording</button><input type="file" id="file" accept="audio/*,.mp3,.m4a" hidden></div>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+<div id="toast"></div>
+
+<script>
+const PRAYERS = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+const AR = { Fajr:"الفجر", Dhuhr:"الظهر", Asr:"العصر", Maghrib:"المغرب", Isha:"العشاء" };
+const SKY = { // hero colours per upcoming prayer: [top, bottom, stars]
+  Fajr:["#141c3d","#3a2a52",.9], Dhuhr:["#2b6aa3","#123a63",0], Asr:["#3d6f97","#8a6b3a",0],
+  Maghrib:["#a8573a","#3b2450",.15], Isha:["#0f1c3a","#070f1f",1] };
+const s = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const ICON = {
+  Fajr:`<svg viewBox="0 0 24 24" ${s}><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6v3M5.2 10.2l1.6 1.6M18.8 10.2l-1.6 1.6M3 21h18"/></svg>`,
+  Dhuhr:`<svg viewBox="0 0 24 24" ${s}><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>`,
+  Asr:`<svg viewBox="0 0 24 24" ${s}><circle cx="15" cy="10" r="3.6"/><path d="M15 3.2v1.6M21.8 10h-1.6M19.8 5.2l-1.1 1.1M3 16c3-1.5 6-1.5 9 0s6 1.5 9 0M3 20c3-1.5 6-1.5 9 0s6 1.5 9 0"/></svg>`,
+  Maghrib:`<svg viewBox="0 0 24 24" ${s}><path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 12.5v-.01M12 3v5M9.5 5.5L12 8l2.5-2.5M3 20h18"/></svg>`,
+  Isha:`<svg viewBox="0 0 24 24" ${s}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg>`,
+};
+const SPK = `<svg viewBox="0 0 24 24" ${s}><path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>`;
+const PLAY = `<svg viewBox="0 0 12 12"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg>`;
+let S = null, offset = 0, dragging = false;
+const $ = id => document.getElementById(id);
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+
+async function api(path, body, raw) {
+  const opt = body === undefined ? {} : { method:"POST", body: raw ? body : JSON.stringify(body), headers: raw ? {} : { "Content-Type":"application/json" } };
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || j.error || ("Error " + r.status));
+  return j;
+}
+
+function pct(el) { el.style.setProperty("--pct", el.value + "%"); }
+
+function build() {
+  const list = $("list");
+  PRAYERS.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "p"; row.id = "row-" + p;
+    row.innerHTML = `
+      <div class="top">
+        <div class="ic">${ICON[p]}</div>
+        <div class="nm"><b>${p}</b><span class="ar">${AR[p]}</span></div>
+        <div class="tm" id="t-${p}"></div>
+        <label class="sw"><input type="checkbox" id="on-${p}" aria-label="${p} adhan on/off"><span></span></label>
+      </div>
+      <div class="ctrl">
+        <div class="vol">${SPK}<input type="range" min="0" max="100" step="5" id="v-${p}" aria-label="${p} volume"><span class="vnum" id="vn-${p}"></span></div>
+        <button class="test" id="p-${p}">${PLAY}Test</button>
+      </div>`;
+    list.appendChild(row);
+    if (p === "Fajr") {
+      const sr = document.createElement("div");
+      sr.className = "sunrise";
+      sr.innerHTML = `<span>☀︎ Sunrise</span><span class="line"></span><span id="t-Sunrise"></span>`;
+      list.appendChild(sr);
+    }
+    $("on-" + p).onchange = async e => {
+      try { render(await api("/api/prayer", { prayer:p, on:e.target.checked })); toast(p + (e.target.checked ? " adhan on" : " adhan off")); }
+      catch (err) { toast(err.message); load(); }
+    };
+    const v = $("v-" + p);
+    v.oninput = () => { dragging = true; $("vn-" + p).textContent = v.value; pct(v); };
+    v.onchange = async () => {
+      dragging = false;
+      try { render(await api("/api/prayer", { prayer:p, volume:+v.value })); toast(p + " volume " + v.value); }
+      catch (err) { toast(err.message); }
+    };
+    $("p-" + p).onclick = async () => {
+      try { await api("/api/play", { prayer:p }); toast("Playing " + p + " adhan"); setTimeout(load, 1500); }
+      catch (err) { toast(err.message); }
+    };
+  });
+  $("stop").onclick = async () => { try { await api("/api/stop", {}); toast("Stopped"); setTimeout(load, 1500); } catch (e) { toast(e.message); } };
+  ["regular","fajr"].forEach(k => $(k).onchange = async e => {
+    try { render(await api("/api/audio", { [k]: e.target.value })); toast("Saved"); } catch (err) { toast(err.message); }
+  });
+  $("upbtn").onclick = () => $("file").click();
+  $("file").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    toast("Uploading…");
+    try { render(await api("/api/upload?name=" + encodeURIComponent(f.name), f, true)); toast("Uploaded. Choose it above."); }
+    catch (err) { toast(err.message); }
+    e.target.value = "";
+  };
+}
+
+function label(f) { return f.replace(/^adhan-/, "").replace(/\.[a-z0-9]+$/i, "").replace(/-/g, " "); }
+function fillSelect(id, files, value, blank) {
+  const sel = $(id);
+  sel.innerHTML = `<option value="">${blank}</option>` + files.map(f => `<option value="${f}">${label(f)}</option>`).join("");
+  sel.value = value || "";
+}
+function splitTime(t) { const m = t.match(/^(\S+)\s*(AM|PM)$/); return m ? `${m[1]}<small>${m[2]}</small>` : t; }
+
+function hijri() {
+  try { return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day:"numeric", month:"long", year:"numeric" }).format(new Date()).replace(/ AH$/, "") + " AH"; }
+  catch (e) { return ""; }
+}
+
+function render(st) {
+  S = st; offset = st.now * 1000 - Date.now();
+  const n = st.next.name, sky = SKY[n];
+  $("hero").style.setProperty("--sky1", sky[0]); $("hero").style.setProperty("--sky2", sky[1]);
+  $("hero").style.setProperty("--stars", sky[2]);
+  $("orb").innerHTML = ICON[n];
+  $("nar").textContent = AR[n]; $("nen").textContent = n; $("ntime").textContent = "at " + st.next.time;
+  $("greg").textContent = st.date; $("hijri").textContent = hijri();
+  $("t-Sunrise").textContent = st.times.Sunrise;
+  PRAYERS.forEach(p => {
+    $("t-" + p).innerHTML = splitTime(st.times[p]);
+    $("on-" + p).checked = st.prayers[p].on;
+    if (!dragging) { const v = $("v-" + p); v.value = st.prayers[p].volume; pct(v); $("vn-" + p).textContent = st.prayers[p].volume; }
+    $("row-" + p).classList.toggle("off", !st.prayers[p].on);
+    $("row-" + p).classList.toggle("next", n === p);
+  });
+  fillSelect("regular", st.files, st.audio.regular, st.files.length ? "Choose a recording…" : "No recordings uploaded yet");
+  fillSelect("fajr", st.files, st.audio.fajr, "Same as the others");
+  $("noaudio").hidden = !!st.audio.regular;
+  $("playing").classList.toggle("show", !!st.playing);
+  $("playtxt").textContent = st.playing ? st.playing + " adhan playing" : "";
+  $("foot").textContent = st.place + " · " + st.method + " · Kitchen speaker";
+  tick();
+}
+
+function tick() {
+  if (!S) return;
+  const now = Date.now() + offset, at = S.next.at * 1000, from = S.next.prev_at * 1000;
+  const d = Math.max(0, Math.round((at - now) / 1000));
+  const h = Math.floor(d / 3600), m = Math.floor(d % 3600 / 60), sec = d % 60;
+  $("count").innerHTML = (h ? `${h}<small>h</small>` : "") + `${m}<small>m</small>${String(sec).padStart(2,"0")}<small>s</small>`;
+  $("bar").style.width = Math.min(100, Math.max(0, (now - from) / (at - from) * 100)) + "%";
+  if (d === 0) setTimeout(load, 3000);
+}
+
+async function load() { try { render(await api("/api/state")); } catch (e) { toast("Can't reach the Mac mini"); } }
+
+build(); load();
+setInterval(tick, 1000);
+setInterval(load, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

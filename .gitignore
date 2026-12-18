@@ -1,0 +1,11 @@
+local.env
+data/
+audio/
+*.mp3
+*.m4a
+*.aac
+*.wav
+*.ogg
+settings.json
+*.log
+.DS_Store
